@@ -5,6 +5,7 @@ export default function Home() {
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState("all");
+  const [confirmIndex, setConfirmIndex] = useState(null);
 
   const addTask = () => {
     if (!task.trim()) return;
@@ -22,6 +23,7 @@ export default function Home() {
 
   const deleteTask = (indexToDelete) => {
     setTasks(tasks.filter((_, i) => i !== indexToDelete));
+    setConfirmIndex(null);
   };
 
   const filteredTasks = tasks.filter((t) => {
@@ -115,12 +117,30 @@ export default function Home() {
                 </div>
 
                 {t.completed && (
-                  <button
-                    onClick={() => deleteTask(i)}
-                    className="rounded-lg bg-red-100 px-4 py-2 text-red-500 hover:bg-red-200"
-                  >
-                    Delete
-                  </button>
+                  confirmIndex === i ? (
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-gray-500">Sure?</span>
+                      <button
+                        onClick={() => deleteTask(i)}
+                        className="rounded-lg bg-red-500 px-3 py-1 text-sm text-white hover:bg-red-600"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        onClick={() => setConfirmIndex(null)}
+                        className="rounded-lg bg-gray-200 px-3 py-1 text-sm text-gray-600 hover:bg-gray-300"
+                      >
+                        No
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => setConfirmIndex(i)}
+                      className="rounded-lg bg-red-100 px-4 py-2 text-red-500 hover:bg-red-200"
+                    >
+                      Delete
+                    </button>
+                  )
                 )}
               </li>
             ))
